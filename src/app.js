@@ -398,15 +398,19 @@
 
   function setFallbackOpen(open, noticeText) {
     if (!dom.fallbackPanel) return;
-    dom.fallbackPanel.hidden = !open;
+    const isOpen = Boolean(open);
+    dom.fallbackPanel.hidden = !isOpen;
+    if (dom.shell) {
+      dom.shell.classList.toggle('is-fallback-open', isOpen);
+    }
     if (dom.toggleFallbackBtn) {
-      dom.toggleFallbackBtn.setAttribute('aria-expanded', String(open));
-      dom.toggleFallbackBtn.classList.toggle('is-active', open);
+      dom.toggleFallbackBtn.setAttribute('aria-expanded', String(isOpen));
+      dom.toggleFallbackBtn.classList.toggle('is-active', isOpen);
     }
     if (noticeText && dom.fallbackNotice) {
       dom.fallbackNotice.textContent = noticeText;
     }
-    if (open && dom.questionInput) {
+    if (isOpen && dom.questionInput) {
       dom.questionInput.focus({ preventScroll: true });
     }
   }

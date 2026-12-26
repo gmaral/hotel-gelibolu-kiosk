@@ -1,7 +1,7 @@
 /* Hotel Gelibolu - Aladin Kiosk Service Worker */
 'use strict';
 
-const CACHE_NAME = 'aladin-kiosk-v10';
+const CACHE_NAME = 'aladin-kiosk-v11';
 const PRECACHE_ASSETS = [
   './',
   './index.html',

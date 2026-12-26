@@ -1423,27 +1423,131 @@ body[data-state="listening"] .bell-button::after,
   }
 }
 
-@media (max-width: 680px) {
+/* Mobil / Dikey Telefon Split Yerleşimi (Sanal klavyede yüz kapanmaz) */
+@media (max-width: 768px) {
+  .kiosk-shell {
+    height: 100dvh;
+    max-height: 100dvh;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(165px, 38svh) minmax(0, 1fr) auto auto;
+    align-items: stretch;
+  }
+
+  .kiosk-shell.is-fallback-open {
+    grid-template-rows: auto minmax(112px, 24svh) auto minmax(0, 1fr) auto;
+  }
+
+  /* Satır 1: Üst çubuk — portrenin üstünde sabit, yüzü kapatmaz */
   .top-bar {
-    padding: 12px 14px 0;
+    grid-row: 1;
+    padding: max(10px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(to bottom, rgba(9, 13, 24, 0.96), rgba(9, 13, 24, 0.78));
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  }
+
+  .brand-badge {
+    gap: 8px;
+    padding: 4px 10px 4px 4px;
+    border-radius: 14px;
+    min-width: 0;
+  }
+
+  .brand-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+  }
+
+  .brand-title {
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
   }
 
   .brand-subtitle {
     display: none;
   }
 
+  .top-actions {
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .lang-switch {
+    padding: 2px;
+  }
+
+  .lang-btn {
+    min-width: 36px;
+    min-height: 34px;
+    padding: 4px 8px;
+    font-size: 0.76rem;
+  }
+
   .admin-btn {
-    padding: 10px 14px;
-    font-size: 0.86rem;
-    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 0.8rem;
+    min-height: 38px;
+    gap: 6px;
+  }
+
+  .admin-btn .icon-sm {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Satır 2: Üst portre sahnesi — ayrı alanda, yüz & omuzlar hep görünür */
+  .hero-backdrop,
+  .avatar-stage {
+    grid-row: 2;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border-bottom: 1.5px solid var(--border-gold-soft);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+  }
+
+  .hero-image,
+  .avatar-img {
+    object-fit: cover;
+    object-position: center 20%;
+    transform-origin: 50% 45%;
+  }
+
+  /* Satır 3: Alt konuşma sahnesi — kendi içinde kaydırılabilir */
+  .kiosk-stage {
+    grid-row: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    pointer-events: auto;
+    padding: 12px max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
   }
 
   .speech-region {
     position: relative;
     top: auto;
     right: auto;
-    width: calc(100% - 28px);
-    margin: 12px auto 0;
+    left: auto;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .speech-bubble {
+    padding: 14px 16px;
+    border-radius: 20px;
+    border-width: 1.5px;
   }
 
   .speech-bubble::before,
@@ -1451,36 +1555,166 @@ body[data-state="listening"] .bell-button::after,
     display: none;
   }
 
-  .bell-region {
-    bottom: 12px;
+  .speech-text {
+    font-size: 0.98rem;
+    line-height: 1.42;
   }
 
-  .bottom-bar {
+  .bell-region {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto 0 2px;
+    padding: 6px 0 4px;
+    flex-shrink: 0;
+  }
+
+  .bell-button {
+    width: 124px;
+    height: 124px;
+  }
+
+  .bell-inner {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .bell-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .wave-arc {
+    width: 11px;
+    height: 22px;
+  }
+
+  .bell-label {
+    font-size: 0.78rem;
+  }
+
+  /* Konuşma / yazılı giriş paneli açıkken portre üstte kalır, balon kompaktlaşır */
+  .kiosk-shell.is-fallback-open .kiosk-stage {
+    padding: 8px max(12px, env(safe-area-inset-right)) 4px max(12px, env(safe-area-inset-left));
+    gap: 0;
+    overflow: visible;
+  }
+
+  .kiosk-shell.is-fallback-open .speech-bubble {
+    padding: 10px 14px;
+    max-height: 18svh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .kiosk-shell.is-fallback-open .speech-meta {
+    margin-bottom: 6px;
+  }
+
+  .kiosk-shell.is-fallback-open .speech-text {
+    font-size: 0.92rem;
+    line-height: 1.36;
+  }
+
+  .kiosk-shell.is-fallback-open .bell-region {
+    display: none;
+  }
+
+  /* Satır 4: Yazılı destek / hızlı sorular — tam ekran overlay değil, kendi içinde scroll */
+  .fallback-panel {
+    grid-row: 4;
+    position: relative;
+    inset: auto;
+    width: calc(100% - max(20px, env(safe-area-inset-left) + env(safe-area-inset-right)));
+    max-width: 100%;
+    min-height: 0;
+    height: auto;
+    max-height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    margin: 6px auto 8px;
+    padding: 12px 14px;
+    border-radius: 18px;
+  }
+
+  .fallback-header {
     flex-wrap: wrap;
-    padding: 0 12px 12px;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .fallback-title {
+    font-size: 0.94rem;
+  }
+
+  .fallback-notice {
+    font-size: 0.8rem;
+  }
+
+  .quick-questions {
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+
+  .chip-btn {
+    min-height: 38px;
+    padding: 7px 12px;
+    font-size: 0.82rem;
+  }
+
+  .text-form {
+    gap: 8px;
+  }
+
+  .text-input {
+    min-height: 44px;
+    font-size: 0.95rem;
+    padding: 9px 14px;
+  }
+
+  .send-btn {
+    min-height: 44px;
+    padding: 0 20px;
+    font-size: 0.92rem;
+  }
+
+  /* Satır 5: Alt şerit — safe-area-inset-bottom destekli */
+  .bottom-bar {
+    grid-row: 5;
+    flex-wrap: nowrap;
+    padding: 6px max(12px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
     gap: 8px;
   }
 
   .hint-strip {
-    font-size: 0.88rem;
-    padding: 8px 16px;
-    min-height: 42px;
+    flex: 1;
+    min-width: 0;
+    font-size: 0.8rem;
+    padding: 7px 12px;
+    min-height: 40px;
+    gap: 8px;
+  }
+
+  .hint-icon {
+    width: 20px;
+    height: 20px;
+    font-size: 0.78rem;
   }
 
   .fallback-toggle-btn {
-    min-height: 42px;
-    padding: 8px 14px;
-    font-size: 0.85rem;
+    min-height: 40px;
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 
-  .text-form {
-    flex-direction: column;
-  }
-
-  .send-btn {
-    width: 100%;
-  }
-
+  /* Yönetici modalı tabloları */
   .summary-list li {
     flex-direction: column;
     gap: 4px;
@@ -1505,6 +1739,96 @@ body[data-state="listening"] .bell-button::after,
   .summary-list strong {
     text-align: left;
     white-space: normal;
+  }
+}
+
+/* Sanal klavye açıkken (kısa dikey viewport): portre kompakt üst avatar bandına geçer */
+@media (max-width: 768px) and (max-height: 580px) {
+  .kiosk-shell,
+  .kiosk-shell.is-fallback-open {
+    grid-template-rows: auto minmax(88px, 20svh) auto minmax(0, 1fr) auto;
+  }
+
+  .top-bar {
+    padding: max(6px, env(safe-area-inset-top)) max(10px, env(safe-area-inset-right)) 6px max(10px, env(safe-area-inset-left));
+  }
+
+  .brand-logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .avatar-stage {
+    min-height: 0;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0b162a 0%, #1d1a16 55%, #091224 100%);
+    padding: 6px 0;
+  }
+
+  .avatar-stage .hero-ambient,
+  .avatar-stage .hero-vignette {
+    display: none;
+  }
+
+  .avatar-img {
+    width: auto;
+    height: 100%;
+    max-height: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    border: 2px solid var(--border-gold);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    object-fit: cover;
+    object-position: center 20%;
+  }
+
+  .kiosk-shell:not(.is-fallback-open) .bell-button {
+    width: 86px;
+    height: 86px;
+  }
+
+  .kiosk-shell:not(.is-fallback-open) .bell-label {
+    display: none;
+  }
+
+  .kiosk-shell.is-fallback-open .speech-bubble {
+    max-height: 14svh;
+    padding: 8px 12px;
+  }
+
+  .bottom-bar {
+    padding-top: 4px;
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+  }
+
+  .hint-strip {
+    display: none;
+  }
+
+  .fallback-toggle-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* Çok dar telefonlar (≤480px): form butonları rahat dokunma boyutunda */
+@media (max-width: 480px) {
+  .text-form {
+    flex-direction: column;
+  }
+
+  .send-btn {
+    width: 100%;
+  }
+
+  .admin-btn span {
+    display: none;
+  }
+
+  .admin-btn {
+    min-width: 38px;
+    padding: 8px;
+    justify-content: center;
   }
 }
 
