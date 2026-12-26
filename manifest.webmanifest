@@ -1,0 +1,22 @@
+{
+  "name": "Hotel Gelibolu - Aladin Resepsiyon Kiosk",
+  "short_name": "Aladin Kiosk",
+  "description": "Hotel Gelibolu için tablet uyumlu PWA resepsiyon kiosk uygulaması.",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "theme_color": "#0b1d3a",
+  "background_color": "#0d0f14",
+  "categories": ["hospitality", "travel", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/otel_logo.jpeg",
+      "sizes": "1024x1024",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ]
+}

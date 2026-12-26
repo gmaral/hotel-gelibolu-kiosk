@@ -1,0 +1,84 @@
+{
+  "otelAdi": "Hotel Gelibolu",
+  "kioskAdi": "Aladin",
+  "paraBirimi": "TRY",
+  "paraBirimiSembol": "TL",
+  "karsilamaMesaji": "Merhaba, otelimize hoş geldiniz! Ben resepsiyon görevlisiyim. Size nasıl yardımcı olabilirim?",
+  "odalar": [
+    {
+      "id": "standard",
+      "ad": "Standard Oda",
+      "gecelikFiyat": 4000,
+      "fiyatMetni": "4.000 TL",
+      "doluluk": "musait",
+      "aciklama": "Konforlu ve ferah standart konaklama seçeneği.",
+      "not": null
+    },
+    {
+      "id": "deluxe",
+      "ad": "Deluxe Oda",
+      "gecelikFiyat": 6000,
+      "fiyatMetni": "6.000 TL",
+      "doluluk": "musait",
+      "aciklama": "Geniş kullanım alanı ve üst düzey konfor sunan oda seçeneği.",
+      "not": null
+    },
+    {
+      "id": "cati",
+      "ad": "Çatı Odası",
+      "gecelikFiyat": 4000,
+      "fiyatMetni": "4.000 TL",
+      "doluluk": "musait",
+      "aciklama": "Sıcak atmosferli çatı katı oda seçeneği.",
+      "not": "Alçak tavanlıdır; rezervasyon öncesi misafirlerimizin bilgisine sunulur."
+    }
+  ],
+  "ekHizmetler": {
+    "ilaveKisi": {
+      "ucret": 500,
+      "fiyatMetni": "500 TL",
+      "aciklama": "İlave kişi ücreti kişi başı gecelik 500 TL'dir."
+    },
+    "kahvalti": {
+      "ucret": 500,
+      "fiyatMetni": "500 TL",
+      "birim": "kişi başı",
+      "aciklama": "Kahvaltı kişi başı 500 TL'dir."
+    }
+  },
+  "cocukPolitikasi": {
+    "ucretsizYasUstSiniri": 7,
+    "aciklama": "7 yaşından küçük çocuklar ücretsizdir."
+  },
+  "geliboluGeziOnerileri": [
+    {
+      "baslik": "Gelibolu Yarımadası Tarihi Milli Parkı",
+      "aciklama": "Çanakkale Savaşları'nın izlerini taşıyan anıtlar, şehitlikler ve siperleri kapsayan tarihi yarımada rotası."
+    },
+    {
+      "baslik": "Gelibolu Feneri ve Sahil Bandı",
+      "aciklama": "Çanakkale Boğazı manzarasında gün batımı yürüyüşü ve sahil boyunca çay/yemek molası için ideal nokta."
+    },
+    {
+      "baslik": "Piri Reis Müzesi",
+      "aciklama": "Ünlü denizci ve haritacı Piri Reis'in eserleri ile denizcilik tarihine ışık tutan müze."
+    },
+    {
+      "baslik": "Mevlevihane",
+      "aciklama": "Tarihi dokusuyla dikkat çeken Gelibolu Mevlevihanesi."
+    },
+    {
+      "baslik": "Hamzakoy ve Güneyli Sahilleri",
+      "aciklama": "Özellikle yaz sezonunda deniz ve dinlenme için tercih edilen Gelibolu plajları."
+    },
+    {
+      "baslik": "Sardalya ve Yerel Lezzetler",
+      "aciklama": "Gelibolu'nun meşhur sardalyasını, peynir helvasını ve sahil restoranlarını deneyimleyebilirsiniz."
+    }
+  ],
+  "kesinKurallar": {
+    "otomatikRezervasyonYasak": true,
+    "rezervasyonKurali": "Yapay zekâ kendi kendine rezervasyon yapmaz; kesin müsaitlik ve rezervasyon için yöneticiye yönlendirir.",
+    "yonlendirmeMesaji": "Kesin müsaitlik bilgisi ve rezervasyon işlemleri için lütfen otel yöneticimizle iletişime geçiniz. Sağ üstteki Yönetici Girişi bölümünden veya doğrudan resepsiyon yetkilimizden destek alabilirsiniz."
+  }
+}

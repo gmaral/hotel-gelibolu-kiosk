@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Hotel Gelibolu - Aladin PWA Tablet Resepsiyon Kiosku">
+  <meta name="theme-color" content="#0b1d3a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Aladin Kiosk">
+  <!-- Opsiyonel Gemini anahtarı meta alanı (tercihen Yönetici Panelinden localStorage'a kaydedilir) -->
+  <meta name="aladin-gemini-key" content="">
+  <title>Hotel Gelibolu | Aladin Resepsiyon Kiosk</title>
+
+  <link rel="manifest" href="./manifest.webmanifest">
+  <!-- Gerçek logo dosyası: assets/otel_logo.jpeg -->
+  <link rel="icon" type="image/jpeg" href="./assets/otel_logo.jpeg">
+  <link rel="apple-touch-icon" href="./assets/otel_logo.jpeg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body data-state="idle">
+  <main class="kiosk-shell state-idle" aria-label="Hotel Gelibolu Resepsiyon Kiosku">
+    <!--
+      Arka plan resepsiyon görevlisi görseli:
+      assets/ klasöründeki gerçek dosya adı: ./assets/resepsiyonist.jpeg (1119x896)
+      Not: Mevcut görselde örnek arayüz öğeleri (logo, konuşma balonu, zil butonu, alt şerit)
+      yer almaktadır. İleride temiz/yazısız bir portre ile değiştirildiğinde bu yerleşim
+      doğrudan uyumlu çalışacaktır.
+    -->
+    <div id="heroBackdrop" class="hero-backdrop avatar-stage" aria-hidden="true">
+      <img
+        class="hero-ambient"
+        src="./assets/resepsiyonist.jpeg?v=2"
+        alt=""
+        decoding="async"
+      >
+      <img
+        id="receptionistImage"
+        class="hero-image avatar-img"
+        src="./assets/resepsiyonist.jpeg?v=2"
+        alt=""
+        decoding="async"
+      >
+      <div class="hero-vignette"></div>
+    </div>
+
+    <!-- Üst Çubuk: Sol üstte logo, sağ üstte Yönetici Girişi -->
+    <header class="top-bar">
+      <a href="./index.html" class="brand-badge" aria-label="Hotel Gelibolu ana ekran">
+        <!-- Gerçek logo dosyası: assets/otel_logo.jpeg (defne çelengi içinde G) -->
+        <img
+          id="hotelLogo"
+          class="brand-logo"
+          src="./assets/otel_logo.jpeg"
+          alt="Hotel Gelibolu Logosu"
+          decoding="async"
+        >
+        <div class="brand-text">
+          <span class="brand-title">HOTEL GELİBOLU</span>
+          <span id="brandSubtitle" class="brand-subtitle">Aladin Resepsiyon</span>
+        </div>
+      </a>
+
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi / Language">
+          <button id="langTrBtn" class="lang-btn is-active" type="button" data-lang="tr" aria-pressed="true">TR</button>
+          <button id="langEnBtn" class="lang-btn" type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <button
+          id="adminLoginBtn"
+          class="admin-btn"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="adminModal"
+        >
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.66.08 1.24.47 1.51 1H21a2 2 0 1 1 0 4h-.09c-.27.53-.85.92-1.51 1z"></path>
+          </svg>
+          <span id="adminBtnLabel">Yönetici Girişi</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Ana Etkileşim Sahnesi -->
+    <section class="kiosk-stage">
+      <!-- Sağda Dinamik Konuşma Balonu -->
+      <aside class="speech-region" aria-live="polite" aria-atomic="true">
+        <div id="speechBubble" class="speech-bubble">
+          <div class="speech-meta">
+            <span class="speaker-group">
+              <span id="speechSpeaker" class="speech-speaker">Aladin</span>
+              <span id="speakingIndicator" class="speaking-indicator" aria-hidden="true" hidden>
+                <span></span><span></span><span></span><span></span>
+              </span>
+            </span>
+            <span id="connectionStatus" class="status-pill status-pill--ready">Hazır</span>
+          </div>
+          <p id="speechText" class="speech-text">Merhaba, otelimize hoş geldiniz! Ben resepsiyon görevlisiyim. Size nasıl yardımcı olabilirim?</p>
+          <p id="userTranscript" class="user-transcript" hidden></p>
+        </div>
+      </aside>
+
+      <!-- Ortada Büyük Zil Butonu -->
+      <div class="bell-region">
+        <button
+          id="connectBellBtn"
+          class="bell-button"
+          type="button"
+          aria-pressed="false"
+          aria-label="Danışmaya bağlan ve konuşmaya başla"
+        >
+          <span class="bell-pulse" aria-hidden="true"></span>
+          <span class="bell-inner">
+            <span class="bell-icon-wrap" aria-hidden="true">
+              <svg class="wave-arc wave-left" viewBox="0 0 16 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                <path d="M11 8C7 11.5 7 20.5 11 24"></path>
+              </svg>
+              <svg class="bell-icon" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2a2 2 0 0 0-2 2v.34C6.57 5.21 4 8.3 4 12v5l-2 2v1h20v-1l-2-2v-5c0-3.7-2.57-6.79-6-7.66V4a2 2 0 0 0-2-2zm-2 19a2 2 0 0 0 4 0h-4z"></path>
+              </svg>
+              <svg class="wave-arc wave-right" viewBox="0 0 16 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                <path d="M5 8C9 11.5 9 20.5 5 24"></path>
+              </svg>
+            </span>
+            <span id="bellLabel" class="bell-label">DANIŞMAYA<br>BAĞLAN</span>
+          </span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Ses/mikrofon çalışmazsa açılabilir/gizlenebilir fallback paneli -->
+    <section
+      id="fallbackPanel"
+      class="fallback-panel"
+      aria-label="Hızlı sorular ve yazılı soru alanı"
+      hidden
+    >
+      <div class="fallback-header">
+        <div>
+          <h2 id="fallbackTitle" class="fallback-title">Yazılı Destek &amp; Hızlı Sorular</h2>
+          <p id="fallbackNotice" class="fallback-notice">Mikrofon kullanılamadığında aşağıdaki soruları seçebilir veya yazabilirsiniz.</p>
+        </div>
+        <div class="fallback-header-actions">
+          <span id="sessionCounter" class="session-counter">Kalan soru: 15/15</span>
+          <button id="newSessionBtn" class="chip-btn chip-btn--accent chip-btn--compact" type="button" hidden>Yeni Oturum</button>
+          <button id="closeFallbackBtn" class="icon-close-btn" type="button" aria-label="Yazılı destek panelini kapat">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="quickQuestions" class="quick-questions" role="group" aria-label="Hızlı sorular">
+        <button class="chip-btn chip-btn--accent" type="button" data-question="Bugün boş oda var mı?">Bugün Boş Oda Var mı?</button>
+        <button class="chip-btn" type="button" data-question="Oda fiyatları neler?">Oda Fiyatları</button>
+        <button class="chip-btn" type="button" data-question="Çatı odası hakkında bilgi alabilir miyim?">Çatı Odası</button>
+        <button class="chip-btn" type="button" data-question="Kahvaltı ve ilave kişi ücreti ne kadar?">Kahvaltı &amp; İlave Kişi</button>
+        <button class="chip-btn" type="button" data-question="Çocuk konaklama politikası nedir?">Çocuk Politikası</button>
+        <button class="chip-btn" type="button" data-question="Gelibolu gezi önerileriniz neler?">Gelibolu Gezi Önerileri</button>
+        <button class="chip-btn chip-btn--accent" type="button" data-question="Rezervasyon yapmak istiyorum.">Rezervasyon</button>
+      </div>
+
+      <form id="textQuestionForm" class="text-form" autocomplete="off">
+        <label class="sr-only" for="questionInput">Sorunuzu yazın</label>
+        <input
+          id="questionInput"
+          class="text-input"
+          type="text"
+          placeholder="Örn: Deluxe oda fiyatı ne kadar?"
+          maxlength="240"
+        >
+        <button id="sendQuestionBtn" class="send-btn" type="submit">Gönder</button>
+      </form>
+    </section>
+
+    <!-- Alt Yönlendirme Şeridi -->
+    <footer class="bottom-bar">
+      <div id="hintStrip" class="hint-strip">
+        <span class="hint-icon" aria-hidden="true">i</span>
+        <span id="hintText">Zile dokunun ve konuşmaya başlayın.</span>
+      </div>
+
+      <button
+        id="toggleFallbackBtn"
+        class="fallback-toggle-btn"
+        type="button"
+        aria-expanded="false"
+        aria-controls="fallbackPanel"
+      >
+        <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+          <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"></path>
+        </svg>
+        <span id="toggleFallbackLabel">Yazılı Sor</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- Yönetici Girişi & Yönetim Paneli Modalı (içeriği src/admin.js tarafından oluşturulur) -->
+  <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle" hidden>
+    <div class="modal-card modal-card--wide">
+      <div class="modal-header">
+        <div>
+          <h2 id="adminModalTitle" class="modal-title">Yönetici Paneli</h2>
+          <p class="modal-subtitle">Hotel Gelibolu &mdash; Aladin Kiosk Yönetimi</p>
+        </div>
+        <button id="closeAdminModalBtn" class="icon-close-btn" type="button" aria-label="Pencereyi kapat">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div id="adminModalDynamic" class="admin-dynamic"></div>
+    </div>
+  </div>
+
+  <!-- Aladin Modülleri (sırasıyla defer ile yüklenir) -->
+  <script src="./src/app.js" defer></script>
+  <script src="./src/voice.js" defer></script>
+  <script src="./src/gemini.js" defer></script>
+  <script src="./src/admin.js" defer></script>
+</body>
+</html>

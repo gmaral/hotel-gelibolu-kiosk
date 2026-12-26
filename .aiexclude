@@ -1,0 +1,4 @@
+# Gizli anahtarlar ve ortam değişkenleri (AI bağlamından hariç tut)
+.streamlit/secrets.toml
+*.env
+.env.*
